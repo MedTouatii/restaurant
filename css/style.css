@@ -1,0 +1,149 @@
+/* Center carousel images and make them responsive */
+.carousel-item img {
+	display: block;       /* allow margin auto to center */
+	margin: 0 auto;       /* horizontally center images */
+	max-width: 100%;      /* never overflow horizontally */
+	height: auto;         /* maintain aspect ratio */
+	max-height: 60vh;     /* limit height to viewport for better fit */
+	object-fit: cover;    /* crop nicely if aspect ratio differs */
+}
+
+/* Theme color variables */
+:root {
+	--primary-color: #fff3c5; /* default: warm red */
+	--accent-color: #efeb84;  /* default: dark text */
+}
+
+/* Welcome area colors */
+#parag h1 {
+	color: var(--primary-color);
+    
+}
+#parag p {
+	color: var(--accent-color);
+    
+}
+
+
+
+/* Hero styles */
+.hero {
+	min-height: 48vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.hero-inner {
+	z-index: 3;
+	color: #fff; /* white text over background */
+	text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.hero .btn-primary {
+	background-color: var(--primary-color);
+	border-color: var(--primary-color);
+}
+/* Make carousel controls more visible on light backgrounds */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+	filter: invert(1);
+}
+
+/* Make card images uniform height while remaining responsive */
+.equal-img {
+	width: 100%;            /* fill card width */
+	height: 220px;         /* fixed display box for uniform cards */
+	object-fit: contain;   /* show the entire image without cropping */
+	background-color: #f7f7f7; /* subtle background for letterboxing */
+	display: block;
+	padding: 8px;          /* small padding so image doesn't touch edges */
+}
+
+@media (max-width: 576px) {
+	.equal-img {
+		height: 160px;      /* slightly smaller height on small screens */
+	}
+}
+
+/* Full-page background image with subtle dark overlay for readability */
+body {
+	position: relative;
+	overflow: scroll;
+}
+
+/* Ensure content layers above the blurred background pseudo-element */
+.container, main, header, footer, section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Blurred background layer (behind content) */
+body::before {
+	content: '';
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image: url('/bg.webp'); /* update path or switch to a remote URL */
+	background-size: cover;
+	background-position: center center;
+	filter: blur(6px) saturate(0.95); /* blur amount adjustable */
+	transform: scale(1.02); /* avoid edges showing after blur */
+	z-index: 0;
+	pointer-events: none;
+}
+
+.about-img {
+	max-height: 300px;
+	object-fit: cover;
+}
+
+/* Navbar sizing tweaks */
+.navbar .navbar-brand img {
+  width: auto;
+  height: 50px; /* larger logo height */
+  max-height: 500px;
+}
+
+.navbar .nav-link {
+  font-size: 1.55rem; /* slightly larger nav text */
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+@media (max-width: 768px) {
+  .navbar .navbar-brand img {
+    height: 720px; /* reduce logo on smaller screens */
+    max-height: 720px;
+  }
+  .navbar .nav-link {
+    font-size: 1rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+}
+
+/* offset contact from top so fixed nav doesn't overlap */
+#contact { margin-top: 1rem; }
+
+/* Solid white backgrounds for About and Contact */
+#about, #contact {
+	background: #ffffff;
+	border-radius: 8px;
+	padding: 2rem;
+}
+
+/* Menu price styling */
+.menu-price {
+  color: #c0392b; /* warm accent for price */
+  font-weight: 700;
+}
+ 
+
+
+
+
+
+
+
+
